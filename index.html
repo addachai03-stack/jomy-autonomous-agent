@@ -27,9 +27,25 @@
       <p class="eyebrow">PERSONAL COMMAND INTELLIGENCE</p>
       <h1 id="agentTitle">I'm listening<span class="gold-dot">.</span></h1>
       <p class="subline" id="statusText" aria-live="polite">Your command center. Speak or type to begin.</p>
-      <div class="orb-stage" id="orbStage" data-state="idle">
-        <div class="orb-aura"></div><div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div>
-        <div class="orb"><div class="orb-glow"></div><div class="face"><span class="eye eye-left"></span><span class="eye eye-right"></span><span class="mouth"></span></div><span class="orb-shine"></span></div>
+      <div class="orb-stage humanoid-stage" id="orbStage" data-state="idle" aria-label="Faceless humanoid assistant animation">
+        <div class="avatar-floor"></div><div class="avatar-halo"></div>
+        <svg class="humanoid" viewBox="0 0 240 300" role="img" aria-label="Faceless humanoid avatar">
+          <defs><linearGradient id="bodyMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f7ff"/><stop offset=".38" stop-color="#aebbdc"/><stop offset=".72" stop-color="#596b98"/><stop offset="1" stop-color="#dce5ff"/></linearGradient><linearGradient id="visor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#27334d"/><stop offset="1" stop-color="#080e1c"/></linearGradient></defs>
+          <ellipse cx="120" cy="287" rx="57" ry="8" fill="#7589d8" opacity=".18"/>
+          <path class="avatar-leg leg-left" d="M101 190 L91 239 L82 278 Q82 286 92 286 L111 286 L122 240 L127 194Z" fill="url(#bodyMetal)"/>
+          <path class="avatar-leg leg-right" d="M137 190 L148 239 L158 278 Q158 286 148 286 L129 286 L118 240 L113 194Z" fill="url(#bodyMetal)"/>
+          <path d="M91 278 Q81 278 76 286 Q74 292 84 293 L112 293 Q119 291 112 284 L108 278Z M149 278 Q159 278 164 286 Q166 292 156 293 L128 293 Q121 291 128 284 L132 278Z" fill="#66799f"/>
+          <path class="avatar-arm arm-left" d="M91 112 Q75 118 69 143 L51 188 Q47 199 57 203 Q66 207 71 195 L94 157 L108 132Z" fill="url(#bodyMetal)"/>
+          <path class="avatar-arm arm-right" d="M149 112 Q165 118 171 143 L189 188 Q193 199 183 203 Q174 207 169 195 L146 157 L132 132Z" fill="url(#bodyMetal)"/>
+          <path d="M51 188 Q42 194 46 205 Q51 214 61 207 L69 197Z M189 188 Q198 194 194 205 Q189 214 179 207 L171 197Z" fill="#8798bc"/>
+          <path class="avatar-torso" d="M91 104 Q120 91 149 104 L161 177 Q162 193 146 199 L94 199 Q78 193 79 177Z" fill="url(#bodyMetal)"/>
+          <path d="M104 111 L120 126 L136 111 L142 183 L98 183Z" fill="#7183ad" opacity=".45"/><path d="M120 130 L120 185" stroke="#dce6ff" stroke-width="2" opacity=".8"/>
+          <rect x="99" y="26" width="42" height="59" rx="19" fill="url(#bodyMetal)"/>
+          <path d="M93 52 Q93 14 120 12 Q147 14 147 52 L143 73 Q138 91 120 92 Q102 91 97 73Z" fill="url(#bodyMetal)"/>
+          <path d="M98 43 Q101 18 120 17 Q139 18 142 43 L140 66 Q137 81 120 82 Q103 81 100 66Z" fill="url(#visor)"/>
+          <path d="M105 29 Q120 21 135 29" stroke="#91a7e7" stroke-width="2" opacity=".45" fill="none"/>
+          <path d="M101 99 Q120 91 139 99" stroke="#f5f8ff" stroke-width="3" opacity=".8" fill="none"/>
+        </svg>
         <span class="orb-caption" id="orbCaption">READY</span>
       </div>
       <div class="voice-controls">
@@ -38,6 +54,7 @@
       </div>
       <p class="voice-hint" id="voiceHint">Turn on Hands-free and say “Hey JOMY”. Microphone permission and browser support are required; background listening is not guaranteed.</p>
     </section>
+    <section class="platform-panel" aria-labelledby="platformTitle"><div class="platform-heading"><div><p class="eyebrow">DEVICE CONNECTIONS</p><h2 id="platformTitle">Choose your platform</h2></div><span class="platform-status" id="platformStatus">This device</span></div><div class="platform-choices"><button class="platform-choice" type="button" data-platform="ios" aria-pressed="false"><span class="platform-symbol"></span><span><b>iOS</b><small>iPhone / iPad</small></span><i>○</i></button><button class="platform-choice" type="button" data-platform="android" aria-pressed="false"><span class="platform-symbol">◈</span><span><b>Android</b><small>Phone / tablet</small></span><i>○</i></button></div><div class="permission-grid"><label><input type="checkbox" data-permission="microphone"><span><b>Microphone</b><small>Voice commands</small></span></label><label><input type="checkbox" data-permission="notifications"><span><b>Notifications</b><small>Agent alerts</small></span></label><label><input type="checkbox" data-permission="location"><span><b>Location</b><small>Only when requested</small></span></label></div><p class="permission-note" id="permissionNote" role="status">Permissions stay off until you enable them. Browser/OS approval is still required.</p></section>
     <section class="composer" aria-label="Message the agent">
       <form id="chatForm"><label class="sr-only" for="messageInput">Your command</label><textarea id="messageInput" rows="1" maxlength="4000" placeholder="Tell JOMY what you need…" enterkeyhint="send"></textarea><button class="send-button" id="sendButton" type="submit" aria-label="Send message">↑</button></form>
       <div class="composer-foot"><span>PRIVATE SESSION</span><span>Enter to send · Shift + Enter for new line</span></div>
@@ -58,6 +75,7 @@
       <p class="settings-note" id="settingsNote" role="status" aria-live="polite"></p>
     </div>
   </dialog>
+  <script type="module" src="/platform-controls.js"></script>
   <script type="module" src="/app.js"></script>
 </body>
 </html>
