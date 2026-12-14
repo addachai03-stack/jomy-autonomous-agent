@@ -48,3 +48,11 @@ Configure the Workers AI binding, `AGENT_OWNER_TOKEN`, and `ALLOWED_ORIGIN` loca
 
 ## Voice limitations
 Voice recognition is browser-dependent. Hands-free begins only after a user tap and microphone permission. Some iPhone Safari versions do not expose the Web Speech Recognition API; use the iOS keyboard microphone in the message field if voice recognition is unavailable. When the PWA is backgrounded, JOMY pauses recognition and attempts to resume after the page returns to the foreground. iOS may suspend microphone access or speech recognition while backgrounded or locked, so always-on background wake-word listening is not guaranteed.
+
+
+## Faceless Avatar + Platform Controls (development branch)
+- Homepage avatar is a faceless humanoid SVG with left-to-center entrance, idle motion, and listening/thinking/speaking states.
+- Platform selector lets the owner select an iOS or Android device profile. Selecting another platform does not remotely connect another phone; open the app on that device and grant its own permissions.
+- Microphone, notifications, and location are opt-in and request permission from the current browser/OS. The app stores the local preference, not precise location data.
+- Android APK workflow: GitHub Actions → Build Android APK → Run workflow (or push to the feature branch). Download the generated debug APK from the workflow Artifacts. This is a debug build, not a Play Store release.
+- iPhone/iPad: install the PWA from Safari's Share → Add to Home Screen. A signed native iOS IPA requires Apple signing credentials and is not produced by the Android workflow.
