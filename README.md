@@ -56,3 +56,9 @@ Voice recognition is browser-dependent. Hands-free begins only after a user tap 
 - Microphone, notifications, and location are opt-in and request permission from the current browser/OS. The app stores the local preference, not precise location data.
 - Android APK workflow: GitHub Actions → Build Android APK → Run workflow (or push to the feature branch). Download the generated debug APK from the workflow Artifacts. This is a debug build, not a Play Store release.
 - iPhone/iPad: install the PWA from Safari's Share → Add to Home Screen. A signed native iOS IPA requires Apple signing credentials and is not produced by the Android workflow.
+
+
+## Latest PWA build work (feature branch)
+The deployed web app source lives in `pwa/`; the current feature branch updates that directory directly. The homepage includes a faceless humanoid avatar that enters from the left and settles into an idle animation. iOS and Android are selectable device profiles. Microphone, notifications and location are independently opt-in and invoke the current device's browser/OS permission prompts. Choosing iOS while on Android (or vice versa) does not remotely connect a second device; each device must open the PWA and approve its own permissions.
+
+The Android APK workflow packages the `pwa/` directory using Capacitor. A debug APK is intended for device testing only. iOS use remains the installable Safari PWA; a native signed iOS IPA requires Apple signing credentials.
