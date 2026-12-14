@@ -100,6 +100,6 @@ test("endpoint settings save and disconnect handlers are bound directly in the m
 
 test("service worker cache is bumped after consolidating endpoint settings", () => {
   const source = readFileSync(new URL("../pwa/sw.js", import.meta.url), "utf8");
-  assert.match(source, /jomy-agent-shell-v41/);
+  assert.match(source, /jomy-agent-shell-v42/);
   assert.doesNotMatch(source, /endpoint-settings\.js/);
 });
