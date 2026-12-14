@@ -84,13 +84,13 @@ import { parseTaskPlan, needsTaskDetails, createLocalTaskOutline } from "./task-
       endpoint = normalizedEndpoint;
     } catch (_) {}
   }
-  // Persist the owner token across browser restarts on this device.
-  // Migrate any token saved by older builds from sessionStorage.
-  let ownerToken = localStorage.getItem(STORAGE_TOKEN) || sessionStorage.getItem(STORAGE_TOKEN) || "";
+  // Keep the owner bearer token for this browser session only. Migrate any
+  // legacy localStorage token into sessionStorage, then remove the persistent copy.
+  let ownerToken = sessionStorage.getItem(STORAGE_TOKEN) || localStorage.getItem(STORAGE_TOKEN) || "";
   if (ownerToken) {
-    try { localStorage.setItem(STORAGE_TOKEN, ownerToken); } catch (_) {}
+    try { sessionStorage.setItem(STORAGE_TOKEN, ownerToken); } catch (_) {}
   }
-  sessionStorage.removeItem(STORAGE_TOKEN);
+  try { localStorage.removeItem(STORAGE_TOKEN); } catch (_) {}
   sessionStorage.removeItem("jomy_mcp_client_token_v1");
   let soundOn = localStorage.getItem(STORAGE_SOUND) !== "false";
   let recognition = null;
@@ -945,10 +945,9 @@ import { parseTaskPlan, needsTaskDetails, createLocalTaskOutline } from "./task-
       const enteredToken = agentTokenInput.value.trim();
       // Keep an already-saved token when the password field is left blank.
       localStorage.setItem(STORAGE_ENDPOINT, normalized);
-      if (enteredToken) localStorage.setItem(STORAGE_TOKEN, enteredToken);
+      if (enteredToken) sessionStorage.setItem(STORAGE_TOKEN, enteredToken);
       endpoint = normalized;
-      ownerToken = enteredToken || localStorage.getItem(STORAGE_TOKEN) || "";
-      sessionStorage.removeItem(STORAGE_TOKEN);
+      ownerToken = enteredToken || sessionStorage.getItem(STORAGE_TOKEN) || "";
       settingsNote.textContent = "Saved on this iPhone. Endpoint abhi test nahi hua; chat mein ek message bhej kar check karo.";
       saveEndpointButton.textContent = "Saved ✓";
       setConnection(false, endpoint ? (ownerToken ? "Endpoint saved · not tested" : "Owner token needed · this browser") : "Not connected");
