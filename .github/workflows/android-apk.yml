@@ -4,6 +4,7 @@ on:
   push:
     branches: [feature/faceless-avatar-platform-controls]
     paths:
+      - "pwa/**"
       - "index.html"
       - "styles.css"
       - "app.js"
