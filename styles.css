@@ -18,3 +18,34 @@ button,textarea,input{font:inherit}button{cursor:pointer}.app-shell{width:min(10
 @media(max-width:420px){.app-shell{padding-left:16px;padding-right:16px}.connection{font-size:10px}.composer-foot span:last-child{font-size:7px}.footer{font-size:7px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 .handsfree-button{height:49px;padding:0 13px;border:1px solid #dce3ef;background:#fff;color:#5364c9;border-radius:16px;font-size:11px;font-weight:700;box-shadow:0 2px 8px #26395c0a}.handsfree-button[aria-pressed="true"]{background:#edf0ff;border-color:#8999ff;color:#4358d9}.handsfree-button:disabled{opacity:.45;cursor:not-allowed}
+
+
+/* Faceless humanoid avatar */
+.humanoid-stage{height:clamp(245px,36vh,330px);overflow:hidden;perspective:900px}
+.avatar-halo{position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,#8296ed32 0,transparent 70%);filter:blur(10px)}
+.avatar-floor{position:absolute;bottom:18px;width:190px;height:20px;border-radius:50%;background:#6379c51c;filter:blur(7px)}
+.humanoid{position:relative;z-index:2;width:min(230px,66vw);height:290px;filter:drop-shadow(0 18px 24px #344c8c26);transform-origin:50% 90%;animation:avatarEnter 1.8s cubic-bezier(.2,.8,.2,1) both,avatarIdle 5s ease-in-out 1.8s infinite}
+.avatar-arm{transform-box:fill-box;transform-origin:50% 8%;animation:armIdle 4s ease-in-out infinite}
+.arm-left{animation-delay:.2s}.arm-right{animation-delay:.7s}
+.avatar-leg{transform-box:fill-box;transform-origin:50% 0}
+.orb-caption{z-index:3}
+.orb-stage[data-state="listening"] .humanoid{filter:drop-shadow(0 0 18px #6684ff8c)}
+.orb-stage[data-state="thinking"] .humanoid{animation:avatarThink 1.2s ease-in-out infinite}
+.orb-stage[data-state="speaking"] .humanoid{animation:avatarSpeak .45s ease-in-out infinite alternate}
+@keyframes avatarEnter{0%{opacity:0;transform:translateX(-190px) rotateY(25deg) scale(.88)}65%{opacity:1;transform:translateX(12px) rotateY(-5deg) scale(1.02)}100%{opacity:1;transform:translateX(0) rotateY(0) scale(1)}}
+@keyframes avatarIdle{0%,100%{transform:translateY(0) rotateY(-2deg)}50%{transform:translateY(-7px) rotateY(2deg)}}
+@keyframes avatarThink{0%,100%{transform:translateY(0) rotateY(-7deg)}50%{transform:translateY(-10px) rotateY(7deg)}}
+@keyframes avatarSpeak{from{transform:translateY(0) scale(1)}to{transform:translateY(-4px) scale(1.025)}}
+@keyframes armIdle{0%,100%{transform:rotate(0)}50%{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.humanoid,.avatar-arm{animation:none!important}}
+.platform-panel{width:min(100%,590px);margin:0 auto 22px;padding:18px;border:1px solid #e3e8f2;border-radius:20px;background:#ffffffc9;box-shadow:0 8px 26px #24375c08}
+.platform-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}.platform-heading .eyebrow{margin:0 0 5px}.platform-heading h2{font:700 18px 'Manrope',sans-serif;margin:0;color:#1b2740}.platform-status{font-size:10px;color:#6374cf;background:#edf0ff;padding:7px 10px;border-radius:99px}
+.platform-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.platform-choice{display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border:1px solid #e3e8f2;border-radius:14px;background:#fff;color:#26334c}
+.platform-choice[aria-pressed="true"]{border-color:#7186f6;background:#f3f5ff;box-shadow:0 0 0 2px #7186f61c}
+.platform-symbol{font-size:22px;width:28px;text-align:center}.platform-choice b,.permission-grid b{display:block;font-size:12px}.platform-choice small,.permission-grid small{display:block;font-size:10px;color:#8a94a7;margin-top:3px}.platform-choice i{margin-left:auto;color:#7483dc;font-style:normal}
+.permission-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:13px}
+.permission-grid label{display:flex;align-items:flex-start;gap:7px;padding:10px 7px;border:1px solid #e8ecf3;border-radius:12px;background:#fff}
+.permission-grid input{accent-color:#5b72ed;margin:2px 0 0}
+.permission-note{font-size:10px;line-height:1.5;color:#8a94a7;margin:11px 0 0}
+@media(max-width:430px){.platform-panel{padding:14px}.permission-grid{grid-template-columns:1fr}.permission-grid label{padding:9px 10px}.platform-choice{padding:10px}}

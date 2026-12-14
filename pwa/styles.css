@@ -74,3 +74,26 @@ button,textarea,input{font:inherit}button{cursor:pointer}.app-shell{position:rel
 .task-stat:focus-visible{outline:2px solid #f1d397;outline-offset:3px}
 .task-dashboard-summary{color:#a5afc0;font-size:10px;line-height:1.5;margin:0 0 11px;min-height:15px}
 @media(max-width:640px){.task-dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}.task-stat{min-height:80px;padding:12px}.task-stat-number{font-size:26px}}
+
+
+/* Faceless humanoid entrance and idle states */
+.humanoid-stage{height:clamp(250px,37vh,340px);overflow:hidden;perspective:900px}
+.avatar-halo{position:absolute;width:245px;height:245px;border-radius:50%;background:radial-gradient(circle,#d8ad5930 0,transparent 70%);filter:blur(12px)}
+.avatar-floor{position:absolute;bottom:16px;width:190px;height:20px;border-radius:50%;background:#d8ad5920;filter:blur(8px)}
+.humanoid{position:relative;z-index:2;width:min(230px,66vw);height:290px;transform-origin:50% 90%;filter:drop-shadow(0 18px 26px #0009);animation:avatarEnter 1.8s cubic-bezier(.2,.8,.2,1) both,avatarIdle 5s ease-in-out 1.8s infinite}
+.avatar-arm{transform-box:fill-box;transform-origin:50% 8%;animation:avatarArms 4s ease-in-out infinite}
+.arm-right{animation-delay:.4s}
+.orb-stage[data-state="listening"] .humanoid{filter:drop-shadow(0 0 20px #438cff99)}
+.orb-stage[data-state="thinking"] .humanoid{animation:avatarThink 1.2s ease-in-out infinite}
+.orb-stage[data-state="speaking"] .humanoid{animation:avatarSpeak .5s ease-in-out infinite alternate}
+@keyframes avatarEnter{0%{opacity:0;transform:translateX(-185px) rotateY(25deg) scale(.88)}68%{opacity:1;transform:translateX(10px) rotateY(-4deg) scale(1.02)}100%{opacity:1;transform:translateX(0) rotateY(0) scale(1)}}
+@keyframes avatarIdle{0%,100%{transform:translateY(0) rotateY(-2deg)}50%{transform:translateY(-7px) rotateY(2deg)}}
+@keyframes avatarThink{0%,100%{transform:translateY(0) rotateY(-7deg)}50%{transform:translateY(-9px) rotateY(7deg)}}
+@keyframes avatarSpeak{from{transform:translateY(0) scale(1)}to{transform:translateY(-4px) scale(1.025)}}
+@keyframes avatarArms{0%,100%{transform:rotate(0)}50%{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.humanoid,.avatar-arm{animation:none!important}}
+.platform-panel{width:min(100%,590px);margin:0 auto 22px;padding:17px;border:1px solid #d8ad5938;border-radius:18px;background:linear-gradient(145deg,#121824ee,#0a0e17ee);box-shadow:0 12px 32px #0005}
+.platform-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}.platform-heading .eyebrow{margin:0 0 5px}.platform-heading h2{font-size:18px;margin:0;color:#f3e7d1}.platform-status{font-size:10px;color:#e8c788;background:#d8ad591c;padding:7px 10px;border-radius:99px}
+.platform-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.platform-choice{display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border:1px solid #ffffff20;border-radius:13px;background:#0b111d;color:#f4f0e7}.platform-choice[aria-pressed="true"]{border-color:#d8ad59;background:#241f16;box-shadow:0 0 0 2px #d8ad5922}.platform-symbol{font-size:22px;width:28px;text-align:center}.platform-choice b,.permission-grid b{display:block;font-size:12px}.platform-choice small,.permission-grid small{display:block;font-size:10px;color:#9aa5b7;margin-top:3px}.platform-choice i{margin-left:auto;color:#e8c788;font-style:normal}
+.permission-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}.permission-grid label{display:flex;align-items:flex-start;gap:7px;padding:10px 7px;border:1px solid #ffffff18;border-radius:11px;background:#0b111d}.permission-grid input{accent-color:#d8ad59;margin:2px 0 0}.permission-note{font-size:10px;line-height:1.5;color:#9aa5b7;margin:10px 0 0}
+@media(max-width:430px){.platform-panel{padding:13px}.permission-grid{grid-template-columns:1fr}.permission-grid label{padding:9px 10px}.platform-choice{padding:10px}}
