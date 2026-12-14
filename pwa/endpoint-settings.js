@@ -12,7 +12,7 @@ import { normalizeAgentEndpoint } from "./voice-utils.js";
 
   $("settingsButton")?.addEventListener("click", () => {
     endpointInput.value = localStorage.getItem(endpointKey) || "https://jomy-autonomous-agent-api.addachai03.workers.dev/api/agent/chat";
-    tokenInput.value = localStorage.getItem(tokenKey) || "";
+    tokenInput.value = sessionStorage.getItem(tokenKey) || localStorage.getItem(tokenKey) || "";
     if (!tokenInput.value) {
       note.textContent = "Is Preview browser mein Owner token saved nahi hai. Apna existing token yahin enter karo; chat mein share mat karo.";
     } else {
