@@ -1,0 +1,8 @@
+{
+  "appId": "ai.jomy.autonomousagent",
+  "appName": "JOMY Agent",
+  "webDir": "pwa",
+  "android": {
+    "backgroundColor": "#05070d"
+  }
+}
