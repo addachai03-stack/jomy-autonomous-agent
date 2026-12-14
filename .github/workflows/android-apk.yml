@@ -13,6 +13,7 @@ on:
       - "manifest.json"
       - "icon.svg"
       - "capacitor.config.ts"
+      - "capacitor.config.json"
       - ".github/workflows/android-apk.yml"
 jobs:
   build-apk:
